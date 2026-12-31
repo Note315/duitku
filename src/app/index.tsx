@@ -20,6 +20,7 @@ import {
   type MonthSelection,
 } from '@/features/home/domain/month-range';
 import { CategoryIcon } from '@/features/transactions/components/category-icon';
+import { todayDateKey } from '@/features/transactions/components/date-field';
 import { MonthSelector } from '@/features/transactions/components/month-selector';
 import {
   getBalanceSummary,
@@ -35,6 +36,10 @@ import { useTheme } from '@/hooks/use-theme';
 const RECENT_INCOME_LIMIT = 2;
 const RECENT_EXPENSE_LIMIT = 4;
 const OPENING_BALANCE = 0;
+
+function formatRelativeDay(dateKey: string): string {
+  return dateKey === todayDateKey() ? 'Today' : formatDayMonth(dateKey);
+}
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -140,7 +145,7 @@ export default function HomeScreen() {
                 {title}
               </ThemedText>
               <ThemedText themeColor="onSurfaceVariant" style={styles.ledgerMeta} numberOfLines={1}>
-                {item.category_name} · {formatDayMonth(item.transaction_date)}
+                {item.category_name} · {formatRelativeDay(item.transaction_date)}
               </ThemedText>
             </View>
           </View>
@@ -167,6 +172,7 @@ export default function HomeScreen() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Open settings"
+              hitSlop={4}
               onPress={() => router.push('/settings')}
               style={({ pressed }) => [
                 styles.iconButton,
@@ -184,6 +190,7 @@ export default function HomeScreen() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Open reports"
+              hitSlop={4}
               onPress={() => router.push('/reports')}
               style={({ pressed }) => [
                 styles.iconButton,
@@ -197,9 +204,10 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
+          <View style={styles.mainContent}>
           <View style={styles.monthHeading}>
             <ThemedText themeColor="onSurfaceVariant" style={styles.journalLabel}>
-              DUITKU JOURNAL
+              Duitku Journal
             </ThemedText>
             <ThemedText style={styles.monthHeadingText}>{monthLabel}</ThemedText>
           </View>
@@ -251,7 +259,7 @@ export default function HomeScreen() {
               <View style={[styles.balanceCard, { borderColor: theme.outline }]}>
                 <View style={[styles.balanceHero, { backgroundColor: theme.primary }]}>
                   <View style={styles.balanceTopRow}>
-                    <ThemedText style={styles.balanceLabel}>CURRENT BALANCE</ThemedText>
+                    <ThemedText style={styles.balanceLabel}>Balance</ThemedText>
                     <ThemedText style={styles.spentLabel}>{spentPercent}% spent</ThemedText>
                   </View>
                   <ThemedText
@@ -280,7 +288,7 @@ export default function HomeScreen() {
                   ]}>
                   <View style={styles.stripColumn}>
                     <ThemedText themeColor="onSurfaceVariant" style={styles.stripLabel}>
-                      Monthly Income
+                      Income
                     </ThemedText>
                     <ThemedText
                       style={[styles.stripAmount, { color: theme.income }]}
@@ -295,7 +303,7 @@ export default function HomeScreen() {
                   />
                   <View style={styles.stripColumn}>
                     <ThemedText themeColor="onSurfaceVariant" style={styles.stripLabel}>
-                      Monthly Expenses
+                      Expenses
                     </ThemedText>
                     <ThemedText
                       style={[styles.stripAmount, { color: theme.expense }]}
@@ -377,6 +385,7 @@ export default function HomeScreen() {
             </>
           ) : null}
           </View>
+          </View>
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -397,13 +406,16 @@ const styles = StyleSheet.create({
   scrollContent: {
     alignItems: 'center',
     paddingHorizontal: Spacing.pageMargin,
-    paddingTop: Spacing.three,
+    paddingTop: Spacing.gutterLg,
     flexGrow: 1,
   },
   content: {
     width: '100%',
     maxWidth: MaxContentWidth,
-    gap: Spacing.four,
+    gap: Spacing.gutterMd,
+  },
+  mainContent: {
+    gap: Spacing.section,
   },
   topBar: {
     flexDirection: 'row',
@@ -411,10 +423,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   iconButton: {
-    width: 40,
-    height: 40,
+    width: 36,
+    height: 36,
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -426,12 +438,13 @@ const styles = StyleSheet.create({
     fontFamily: 'dm-sans-500',
     fontSize: 12,
     lineHeight: 16,
-    letterSpacing: 1.6,
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
   },
   monthHeadingText: {
     fontFamily: 'instrument-serif',
-    fontSize: 34,
-    lineHeight: 38,
+    fontSize: 40,
+    lineHeight: 44,
     letterSpacing: -0.4,
     textAlign: 'center',
   },
@@ -439,7 +452,7 @@ const styles = StyleSheet.create({
     width: '100%',
     alignSelf: 'stretch',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     padding: Spacing.four,
     alignItems: 'center',
     gap: Spacing.two,
@@ -458,7 +471,7 @@ const styles = StyleSheet.create({
   retryButton: {
     minHeight: 44,
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
     paddingHorizontal: Spacing.three,
     flexDirection: 'row',
     alignItems: 'center',
@@ -472,32 +485,36 @@ const styles = StyleSheet.create({
   balanceCard: {
     width: '100%',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     alignSelf: 'stretch',
+    overflow: 'hidden',
   },
   balanceHero: {
-    padding: Spacing.four,
-    gap: Spacing.two,
-    borderTopLeftRadius: BorderRadius.xl - 1,
-    borderTopRightRadius: BorderRadius.xl - 1,
+    padding: Spacing.gutterLg,
+    gap: 0,
+    borderTopLeftRadius: BorderRadius.md - 1,
+    borderTopRightRadius: BorderRadius.md - 1,
   },
   balanceTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: Spacing.two,
+    gap: Spacing.gutterSm,
   },
   balanceLabel: {
     flexShrink: 1,
     color: '#F3EFE4',
+    opacity: 0.9,
     fontFamily: 'dm-sans-500',
     fontSize: 12,
     lineHeight: 16,
-    letterSpacing: 0.8,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
   },
   spentLabel: {
     flexShrink: 1,
     color: '#F3EFE4',
+    opacity: 0.9,
     fontFamily: 'ibm-plex-mono',
     fontSize: 12,
     lineHeight: 16,
@@ -505,6 +522,7 @@ const styles = StyleSheet.create({
   },
   balanceAmount: {
     width: '100%',
+    marginTop: Spacing.gutterXs,
     color: '#F3EFE4',
     fontFamily: 'ibm-plex-mono-600',
     fontSize: 28,
@@ -516,7 +534,7 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.sm,
     backgroundColor: 'rgba(243, 239, 228, 0.25)',
     overflow: 'hidden',
-    marginTop: Spacing.one,
+    marginTop: Spacing.gutterMd,
   },
   progressFill: {
     height: '100%',
@@ -524,11 +542,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3EFE4',
   },
   balanceHint: {
+    marginTop: Spacing.gutterSm,
     color: '#F3EFE4',
     opacity: 0.8,
     fontFamily: 'dm-sans',
-    fontSize: 11,
-    lineHeight: 15,
+    fontSize: 12,
+    lineHeight: 16,
   },
   balanceStrip: {
     flexDirection: 'row',
@@ -558,8 +577,8 @@ const styles = StyleSheet.create({
   },
   netStrip: {
     borderTopWidth: 1,
-    borderBottomLeftRadius: BorderRadius.xl - 1,
-    borderBottomRightRadius: BorderRadius.xl - 1,
+    borderBottomLeftRadius: BorderRadius.md - 1,
+    borderBottomRightRadius: BorderRadius.md - 1,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     flexDirection: 'row',
@@ -593,8 +612,8 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: 'instrument-serif',
-    fontSize: 22,
-    lineHeight: 26,
+    fontSize: 24,
+    lineHeight: 28,
     letterSpacing: -0.4,
   },
   seeAllText: {
@@ -608,12 +627,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   ledgerRow: {
-    minHeight: 64,
-    paddingVertical: Spacing.two,
+    paddingVertical: Spacing.gutterMd,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: Spacing.three,
+    gap: Spacing.gutterMd,
   },
   ledgerLeft: {
     flex: 1,
@@ -647,8 +665,8 @@ const styles = StyleSheet.create({
     minWidth: 0,
     maxWidth: '46%',
     fontFamily: 'ibm-plex-mono-600',
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 20,
     letterSpacing: -0.2,
     textAlign: 'right',
   },

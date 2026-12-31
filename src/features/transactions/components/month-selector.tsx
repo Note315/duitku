@@ -35,7 +35,7 @@ export function MonthSelector({ value, onChange }: MonthSelectorProps) {
         hitSlop={6}
         onPress={() => onChange(shiftMonth(value, -1))}
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-        <ChevronLeft size={18} color={theme.onSurfaceVariant} strokeWidth={2.2} />
+        <ChevronLeft size={18} color={theme.onSurfaceVariant} strokeWidth={2} />
       </Pressable>
       <ThemedText style={styles.label}>{label}</ThemedText>
       <Pressable
@@ -44,7 +44,7 @@ export function MonthSelector({ value, onChange }: MonthSelectorProps) {
         hitSlop={6}
         onPress={() => onChange(shiftMonth(value, 1))}
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-        <ChevronRight size={18} color={theme.onSurfaceVariant} strokeWidth={2.2} />
+        <ChevronRight size={18} color={theme.onSurfaceVariant} strokeWidth={2} />
       </Pressable>
     </View>
   );
@@ -52,18 +52,18 @@ export function MonthSelector({ value, onChange }: MonthSelectorProps) {
 
 const styles = StyleSheet.create({
   container: {
-    height: 40,
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
-    paddingHorizontal: Spacing.half,
+    borderRadius: BorderRadius.sm,
+    paddingHorizontal: Spacing.gutterSm,
+    paddingVertical: Spacing.gutterXs,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 0,
+    gap: Spacing.gutterXs,
   },
   button: {
-    width: 32,
-    height: 32,
-    borderRadius: BorderRadius.full,
+    width: 24,
+    height: 24,
+    borderRadius: BorderRadius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -72,7 +72,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 16,
     letterSpacing: 0.2,
-    minWidth: 58,
+    paddingHorizontal: Spacing.gutterXs,
+    minWidth: 54,
     textAlign: 'center',
   },
   pressed: {

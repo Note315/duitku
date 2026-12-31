@@ -28,7 +28,7 @@ export const useAppFont = () => {
 
 export const Colors = {
   light: {
-    text: '#000000',
+    text: '#1C1815',
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
@@ -36,7 +36,7 @@ export const Colors = {
     primaryHover: '#5E3620',
     primaryContainer: '#DFD8C8',
     primaryText: '#F3EFE4',
-    onPrimary: '#1C1815',
+    onPrimary: '#F3EFE4',
     brandContainer: '#29211C',
     onBrandContainer: '#F3EFE4',
     surface: '#EAE4D7',
@@ -64,7 +64,7 @@ export const Colors = {
     divider: '#C7BEB0',
   },
   dark: {
-    text: '#ffffff',
+    text: '#F3EFE4',
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
