@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Plus, RefreshCw, Search, Trash2 } from 'lucide-react-native';
+import { ReceiptText, RefreshCw, Search, Trash2 } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -163,13 +163,14 @@ export default function HistoryScreen() {
             <MonthSelector value={month} onChange={setMonth} />
           </View>
 
+          <View style={styles.mainContent}>
           <View style={styles.controls}>
             <View
               style={[
                 styles.searchBox,
                 {
                   backgroundColor: theme.primaryContainer,
-                  borderColor: theme.outline,
+                  borderColor: 'transparent',
                 },
               ]}>
               <Search
@@ -184,7 +185,7 @@ export default function HistoryScreen() {
                 onChangeText={setSearch}
                 placeholder="Search transactions..."
                 placeholderTextColor={theme.onSurfaceVariant}
-                style={[styles.searchInput, { color: ON_PRIMARY_CONTAINER }]}
+                style={[styles.searchInput, { color: theme.onSurface }]}
               />
             </View>
 
@@ -209,7 +210,7 @@ export default function HistoryScreen() {
                       numberOfLines={1}
                       style={[
                         styles.chipText,
-                        { color: active ? ON_PRIMARY : ON_PRIMARY_CONTAINER },
+                        { color: active ? ON_PRIMARY : theme.onSurfaceVariant },
                       ]}>
                       {item.label}
                     </ThemedText>
@@ -243,7 +244,7 @@ export default function HistoryScreen() {
                       numberOfLines={1}
                       style={[
                         styles.chipText,
-                        { color: active ? ON_PRIMARY : ON_PRIMARY_CONTAINER },
+                        { color: active ? ON_PRIMARY : theme.onSurfaceVariant },
                       ]}>
                       {name === 'all' ? 'All Categories' : name}
                     </ThemedText>
@@ -317,11 +318,7 @@ export default function HistoryScreen() {
               ]}>
               <View
                 style={[styles.emptyIcon, { backgroundColor: theme.primaryContainer }]}>
-                <CategoryIcon
-                  category="other"
-                  size={24}
-                  color={ON_PRIMARY_CONTAINER}
-                />
+                <ReceiptText size={24} color={ON_PRIMARY_CONTAINER} strokeWidth={2} />
               </View>
               <View style={styles.emptyCopy}>
                 <ThemedText style={styles.emptyTitle}>No transactions found</ThemedText>
@@ -331,13 +328,16 @@ export default function HistoryScreen() {
               </View>
               <Pressable
                 accessibilityRole="button"
+                hitSlop={4}
                 onPress={() => router.push('/add')}
                 style={({ pressed }) => [
                   styles.emptyAddButton,
-                  { backgroundColor: theme.primary },
+                  {
+                    backgroundColor: theme.primary,
+                    borderColor: theme.outline,
+                  },
                   pressed && styles.pressed,
                 ]}>
-                <Plus size={16} color={ON_PRIMARY} strokeWidth={2.4} />
                 <ThemedText style={styles.emptyAddText}>Add Transaction</ThemedText>
               </Pressable>
             </View>
@@ -399,9 +399,10 @@ export default function HistoryScreen() {
                                 pressed && { backgroundColor: theme.expenseContainer },
                               ]}>
                               <Trash2
-                                size={17}
+                                size={18}
                                 color={theme.onSurfaceVariant}
                                 strokeWidth={2}
+                                opacity={0.7}
                               />
                             </Pressable>
                           </View>
@@ -413,6 +414,7 @@ export default function HistoryScreen() {
               ))}
             </View>
           )}
+          </View>
           </View>
         </ScrollView>
       </SafeAreaView>
@@ -497,13 +499,16 @@ const styles = StyleSheet.create({
   scrollContent: {
     alignItems: 'center',
     paddingHorizontal: Spacing.pageMargin,
-    paddingTop: Spacing.three,
+    paddingTop: Spacing.gutterLg,
     flexGrow: 1,
   },
   content: {
     width: '100%',
     maxWidth: MaxContentWidth,
-    gap: Spacing.three,
+    gap: Spacing.gutterMd,
+  },
+  mainContent: {
+    gap: Spacing.gutterLg,
   },
   header: {
     flexDirection: 'row',
@@ -513,29 +518,28 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: 'instrument-serif',
-    fontSize: 26,
-    lineHeight: 32,
+    fontSize: 28,
+    lineHeight: 34,
     letterSpacing: -0.4,
     flexShrink: 1,
   },
   controls: {
-    gap: Spacing.two,
+    gap: Spacing.gutterLg,
   },
   searchBox: {
-    minHeight: 50,
+    minHeight: 54,
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     justifyContent: 'center',
   },
   searchIcon: {
     position: 'absolute',
-    left: Spacing.three,
+    left: Spacing.gutterMd,
   },
   searchInput: {
-    minHeight: 48,
-    paddingLeft: 44,
-    paddingRight: Spacing.three,
-    paddingVertical: Spacing.two,
+    paddingLeft: 40,
+    paddingRight: Spacing.gutterMd,
+    paddingVertical: Spacing.gutterMd,
     fontFamily: 'dm-sans',
     fontSize: 14,
     lineHeight: 20,
@@ -544,15 +548,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: Spacing.two,
-    rowGap: Spacing.two,
+    gap: Spacing.gutterSm,
+    rowGap: Spacing.gutterSm,
   },
   typeChip: {
-    minHeight: 36,
+    minHeight: 34,
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
+    borderRadius: BorderRadius.sm,
+    paddingHorizontal: Spacing.gutterMd,
+    paddingVertical: Spacing.gutterSm,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
@@ -564,16 +568,14 @@ const styles = StyleSheet.create({
   categoryFilterContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.two,
-    paddingVertical: Spacing.half,
-    paddingRight: Spacing.three,
+    gap: Spacing.gutterSm,
+    paddingVertical: Spacing.gutterXs,
   },
   categoryChip: {
-    minHeight: 34,
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.one,
+    borderRadius: BorderRadius.sm,
+    paddingHorizontal: Spacing.gutterMd,
+    paddingVertical: Spacing.gutterXs,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
@@ -586,14 +588,14 @@ const styles = StyleSheet.create({
   },
   errorBanner: {
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     padding: Spacing.three,
   },
   stateCard: {
     width: '100%',
     alignSelf: 'stretch',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     padding: Spacing.four,
     alignItems: 'center',
     gap: Spacing.two,
@@ -612,7 +614,7 @@ const styles = StyleSheet.create({
   retryButton: {
     minHeight: 44,
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
     paddingHorizontal: Spacing.three,
     flexDirection: 'row',
     alignItems: 'center',
@@ -627,11 +629,11 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: '100%',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.four,
+    borderRadius: BorderRadius.md,
+    padding: Spacing.gutterXl,
     alignItems: 'center',
     alignSelf: 'stretch',
-    gap: Spacing.three,
+    gap: Spacing.gutterMd,
   },
   emptyIcon: {
     width: 48,
@@ -648,8 +650,8 @@ const styles = StyleSheet.create({
   emptyTitle: {
     maxWidth: '100%',
     fontFamily: 'instrument-serif',
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: 15,
+    lineHeight: 20,
     textAlign: 'center',
   },
   emptyText: {
@@ -660,16 +662,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   emptyAddButton: {
-    minHeight: 44,
     maxWidth: '100%',
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     borderWidth: 1,
-    borderColor: '#1C1815',
-    paddingHorizontal: Spacing.four,
-    flexDirection: 'row',
+    paddingHorizontal: Spacing.gutterLg,
+    paddingVertical: Spacing.gutterSm,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.one,
   },
   emptyAddText: {
     flexShrink: 1,
@@ -679,15 +678,15 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   groups: {
-    gap: Spacing.four,
+    gap: Spacing.gutterLg,
   },
   group: {
-    gap: Spacing.two,
+    gap: Spacing.gutterSm,
   },
   groupTitle: {
     fontFamily: 'instrument-serif',
-    fontSize: 22,
-    lineHeight: 26,
+    fontSize: 24,
+    lineHeight: 28,
     letterSpacing: -0.4,
   },
   groupList: {
@@ -695,19 +694,18 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   row: {
-    minHeight: 64,
-    paddingVertical: Spacing.two,
+    paddingVertical: Spacing.gutterMd,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: Spacing.two,
+    gap: Spacing.gutterMd,
   },
   rowLeft: {
     flex: 1,
     minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.two,
+    gap: Spacing.gutterMd,
   },
   rowBar: {
     width: 2,
@@ -733,7 +731,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
-    gap: Spacing.one,
+    gap: Spacing.gutterSm,
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '58%',
@@ -742,15 +740,15 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     minWidth: 0,
     fontFamily: 'ibm-plex-mono-600',
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 20,
     letterSpacing: -0.2,
     textAlign: 'right',
   },
   deleteButton: {
-    width: 36,
-    height: 36,
-    borderRadius: BorderRadius.full,
+    width: 32,
+    height: 32,
+    borderRadius: BorderRadius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -769,40 +767,41 @@ const styles = StyleSheet.create({
   },
   modalCard: {
     width: '100%',
-    maxWidth: 340,
+    maxWidth: 320,
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.four,
-    gap: Spacing.two,
+    borderRadius: BorderRadius.md,
+    padding: Spacing.gutterXl,
   },
   modalTitle: {
     fontFamily: 'instrument-serif',
-    fontSize: 20,
+    fontSize: 18,
     lineHeight: 24,
+    letterSpacing: -0.15,
+    marginBottom: Spacing.gutterSm,
   },
   modalBody: {
     fontFamily: 'dm-sans',
     fontSize: 14,
     lineHeight: 20,
-    marginBottom: Spacing.three,
+    marginBottom: Spacing.gutterXl,
   },
   modalActions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    gap: Spacing.two,
+    gap: Spacing.gutterSm,
   },
   modalCancel: {
     minHeight: 44,
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    paddingHorizontal: Spacing.three,
+    borderRadius: BorderRadius.sm,
+    paddingHorizontal: Spacing.gutterLg,
     alignItems: 'center',
     justifyContent: 'center',
   },
   modalDelete: {
     minHeight: 44,
-    borderRadius: BorderRadius.xl,
-    paddingHorizontal: Spacing.three,
+    borderRadius: BorderRadius.sm,
+    paddingHorizontal: Spacing.gutterLg,
     alignItems: 'center',
     justifyContent: 'center',
   },
