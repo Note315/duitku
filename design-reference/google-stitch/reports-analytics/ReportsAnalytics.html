@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Analytics — Duitku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7A492E',
+        'on-primary': '#F3EFE4',
+        'primary-hover': '#5E3620',
+        'primary-container': '#DFD8C8',
+        'on-primary-container': '#1C1815',
+        'brand-container': '#29211C',
+        'on-brand-container': '#F3EFE4',
+        'surface': '#EAE4D7',
+        'on-surface': '#1C1815',
+        'surface-container': '#F3EFE4',
+        'on-surface-variant': '#5E564E',
+        'outline': '#C7BEB0',
+        'outline-variant': '#D6CEC0',
+        'income': '#1E563D',
+        'on-income': '#F3EFE4',
+        'income-container': '#DCE5DC',
+        'on-income-container': '#1E563D',
+        'expense': '#AD3E26',
+        'on-expense': '#F3EFE4',
+        'expense-container': '#EADAD3',
+        'on-expense-container': '#AB3D26',
+        'chart-pine': '#244F3C',
+        'chart-terracotta': '#B55233',
+        'chart-ochre': '#C2882B',
+        'chart-slate': '#395B73',
+        'chart-taupe': '#7D7368',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'amount': ['"IBM Plex Mono"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'amount-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'amount-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="max-w-[393px] mx-auto min-h-[884px] bg-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header & Month Selector -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Reports</h1>
+      <div class="inline-flex items-center gap-gutter-xs rounded-sm bg-surface-container border border-outline px-gutter-sm py-gutter-xs">
+        <button type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+        </button>
+        <span class="font-label text-label-sm text-on-surface px-gutter-xs" data-design-text-token="label-sm">Dec 2026</span>
+        <button type="button" aria-label="Next month" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Monthly Overview (Ledger Strip Directly on Canvas) -->
+      <section aria-label="Monthly overview" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Monthly Overview</h2>
+        <div class="grid grid-cols-3 border-y border-outline-variant divide-x divide-outline-variant">
+          <div class="pr-gutter-sm py-gutter-md">
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Income</p>
+            <p class="font-amount text-amount-md text-income tabular-nums whitespace-nowrap mt-gutter-xs" data-design-text-token="amount-md">Rp 6,0M</p>
+          </div>
+          <div class="px-gutter-md py-gutter-md">
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expenses</p>
+            <p class="font-amount text-amount-md text-expense tabular-nums whitespace-nowrap mt-gutter-xs" data-design-text-token="amount-md">Rp 1,5M</p>
+          </div>
+          <div class="pl-gutter-md py-gutter-md">
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Net</p>
+            <p class="font-amount text-amount-md text-on-surface tabular-nums whitespace-nowrap mt-gutter-xs" data-design-text-token="amount-md">+Rp 4,5M</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expense Breakdown Donut Chart -->
+      <section aria-label="Expense breakdown" class="rounded-md bg-surface-container border border-outline p-gutter-lg">
+        <div class="flex items-baseline justify-between mb-gutter-lg">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Expense Breakdown</h2>
+          <span class="font-amount text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Rp 1.500.000</span>
+        </div>
+
+        <div class="flex items-center justify-center mb-gutter-lg">
+          <div class="relative w-40 h-40 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90" aria-hidden="true">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#D6CEC0" stroke-width="16"></circle>
+              <!-- Bills 40% (276.46 * 0.40 = 110.58) -->
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#244F3C" stroke-width="16" stroke-dasharray="110.58 276.46" stroke-dashoffset="0"></circle>
+              <!-- Food 30% (276.46 * 0.30 = 82.94) -->
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#B55233" stroke-width="16" stroke-dasharray="82.94 276.46" stroke-dashoffset="-110.58"></circle>
+              <!-- Transport 15% (276.46 * 0.15 = 41.47) -->
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#C2882B" stroke-width="16" stroke-dasharray="41.47 276.46" stroke-dashoffset="-193.52"></circle>
+              <!-- Shopping 10% (276.46 * 0.10 = 27.65) -->
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#395B73" stroke-width="16" stroke-dasharray="27.65 276.46" stroke-dashoffset="-234.99"></circle>
+              <!-- Entertainment 5% (276.46 * 0.05 = 13.82) -->
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#7D7368" stroke-width="16" stroke-dasharray="13.82 276.46" stroke-dashoffset="-262.64"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Total</span>
+              <span class="font-amount text-amount-md text-on-surface tabular-nums" data-design-text-token="amount-md">Rp 1,5M</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-pine shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Bills</span>
+              <span class="font-amount text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">40%</span>
+            </div>
+            <span class="font-amount text-amount-md text-on-surface tabular-nums" data-design-text-token="amount-md">Rp 600.000</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-terracotta shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Food</span>
+              <span class="font-amount text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">30%</span>
+            </div>
+            <span class="font-amount text-amount-md text-on-surface tabular-nums" data-design-text-token="amount-md">Rp 450.000</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-ochre shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Transport</span>
+              <span class="font-amount text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">15%</span>
+            </div>
+            <span class="font-amount text-amount-md text-on-surface tabular-nums" data-design-text-token="amount-md">Rp 225.000</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-slate shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Shopping</span>
+              <span class="font-amount text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">10%</span>
+            </div>
+            <span class="font-amount text-amount-md text-on-surface tabular-nums" data-design-text-token="amount-md">Rp 150.000</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-taupe shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Entertainment</span>
+              <span class="font-amount text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">5%</span>
+            </div>
+            <span class="font-amount text-amount-md text-on-surface tabular-nums" data-design-text-token="amount-md">Rp 75.000</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6-Month Spending Trend -->
+      <section aria-label="Monthly spending trend" class="rounded-md bg-surface-container border border-outline p-gutter-lg">
+        <div class="flex items-baseline justify-between mb-gutter-lg">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">6-Month Trend</h2>
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              <span class="w-2 h-2 rounded-full bg-chart-pine" aria-hidden="true"></span> Income
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              <span class="w-2 h-2 rounded-full bg-chart-terracotta" aria-hidden="true"></span> Expense
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-6 gap-gutter-sm items-end h-32 pt-gutter-sm">
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-24 w-full justify-center">
+              <div class="w-2.5 rounded-sm bg-chart-pine h-[72%]" title="Jul Income"></div>
+              <div class="w-2.5 rounded-sm bg-chart-terracotta h-[35%]" title="Jul Expense"></div>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Jul</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-24 w-full justify-center">
+              <div class="w-2.5 rounded-sm bg-chart-pine h-[78%]" title="Aug Income"></div>
+              <div class="w-2.5 rounded-sm bg-chart-terracotta h-[44%]" title="Aug Expense"></div>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Aug</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-24 w-full justify-center">
+              <div class="w-2.5 rounded-sm bg-chart-pine h-[75%]" title="Sep Income"></div>
+              <div class="w-2.5 rounded-sm bg-chart-terracotta h-[30%]" title="Sep Expense"></div>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sep</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-24 w-full justify-center">
+              <div class="w-2.5 rounded-sm bg-chart-pine h-[85%]" title="Oct Income"></div>
+              <div class="w-2.5 rounded-sm bg-chart-terracotta h-[52%]" title="Oct Expense"></div>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Oct</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-24 w-full justify-center">
+              <div class="w-2.5 rounded-sm bg-chart-pine h-[80%]" title="Nov Income"></div>
+              <div class="w-2.5 rounded-sm bg-chart-terracotta h-[40%]" title="Nov Expense"></div>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nov</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-24 w-full justify-center">
+              <div class="w-2.5 rounded-sm bg-chart-pine h-[95%]" title="Dec Income"></div>
+              <div class="w-2.5 rounded-sm bg-chart-terracotta h-[26%]" title="Dec Expense"></div>
+            </div>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Dec</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Summary (Ledger Rows Directly on Canvas) -->
+      <section aria-label="Category summary" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Category Summary</h2>
+        <ul class="border-y border-outline-variant divide-y divide-outline-variant">
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-0.5 h-6 bg-expense shrink-0" aria-hidden="true"></span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">receipt_long</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Bills</span>
+            </div>
+            <span class="font-amount text-amount-md text-expense tabular-nums" data-design-text-token="amount-md">Rp 600.000</span>
+          </li>
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-0.5 h-6 bg-expense shrink-0" aria-hidden="true"></span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">restaurant</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Food</span>
+            </div>
+            <span class="font-amount text-amount-md text-expense tabular-nums" data-design-text-token="amount-md">Rp 450.000</span>
+          </li>
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-0.5 h-6 bg-expense shrink-0" aria-hidden="true"></span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">directions_car</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Transport</span>
+            </div>
+            <span class="font-amount text-amount-md text-expense tabular-nums" data-design-text-token="amount-md">Rp 225.000</span>
+          </li>
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-0.5 h-6 bg-expense shrink-0" aria-hidden="true"></span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">shopping_bag</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Shopping</span>
+            </div>
+            <span class="font-amount text-amount-md text-expense tabular-nums" data-design-text-token="amount-md">Rp 150.000</span>
+          </li>
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-0.5 h-6 bg-expense shrink-0" aria-hidden="true"></span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">movie</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Entertainment</span>
+            </div>
+            <span class="font-amount text-amount-md text-expense tabular-nums" data-design-text-token="amount-md">Rp 75.000</span>
+          </li>
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-0.5 h-6 bg-outline shrink-0" aria-hidden="true"></span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">more_horiz</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Other</span>
+            </div>
+            <span class="font-amount text-amount-md text-on-surface-variant tabular-nums" data-design-text-token="amount-md">Rp 0</span>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar with Centered Add Action -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-20 bg-surface-container border-t border-outline px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+      <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../transaction-history/TransactionHistory.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+      </a>
+      <a href="../add-expense/AddExpense.html" aria-label="Add transaction" class="mx-auto inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary border border-on-primary-container shadow-[2px_2px_0px_#1C1815] hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">add</span>
+      </a>
+      <a href="../reports-analytics/ReportsAnalytics.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;" aria-hidden="true">pie_chart</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Reports</span>
+      </a>
+      <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

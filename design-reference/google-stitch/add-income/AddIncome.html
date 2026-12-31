@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Income — Duitku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7A492E',
+        'on-primary': '#F3EFE4',
+        'primary-hover': '#5E3620',
+        'primary-container': '#DFD8C8',
+        'on-primary-container': '#1C1815',
+        'brand-container': '#29211C',
+        'on-brand-container': '#F3EFE4',
+        'surface': '#EAE4D7',
+        'on-surface': '#1C1815',
+        'surface-container': '#F3EFE4',
+        'on-surface-variant': '#5E564E',
+        'outline': '#C7BEB0',
+        'outline-variant': '#D6CEC0',
+        'income': '#1E563D',
+        'on-income': '#F3EFE4',
+        'income-container': '#DCE5DC',
+        'on-income-container': '#1E563D',
+        'expense': '#AD3E26',
+        'on-expense': '#F3EFE4',
+        'expense-container': '#EADAD3',
+        'on-expense-container': '#AB3D26',
+        'chart-pine': '#244F3C',
+        'chart-terracotta': '#B55233',
+        'chart-ochre': '#C2882B',
+        'chart-slate': '#395B73',
+        'chart-taupe': '#7D7368',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'amount': ['"IBM Plex Mono"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'amount-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'amount-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="max-w-[393px] mx-auto min-h-[884px] bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center gap-gutter-md">
+      <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline hover:bg-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Add Transaction</h1>
+    </header>
+
+    <!-- Main Form -->
+    <main class="px-page-margin pb-gutter-xl flex-1 flex flex-col justify-between gap-section">
+      <form id="income-form" class="flex flex-col gap-section">
+
+        <!-- Transaction Type Segmented Control -->
+        <div role="tablist" aria-label="Transaction type" class="grid grid-cols-2 p-gutter-xs rounded-md bg-primary-container border border-outline">
+          <a href="../add-expense/AddExpense.html" role="tab" aria-selected="false" class="flex items-center justify-center py-gutter-sm rounded-sm text-on-primary-container hover:bg-surface/60 font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Expense</span>
+          </a>
+          <a href="../add-income/AddIncome.html" role="tab" aria-selected="true" class="flex items-center justify-center py-gutter-sm rounded-sm bg-primary text-on-primary border border-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Income</span>
+          </a>
+        </div>
+
+        <!-- Amount Input -->
+        <section aria-label="Amount" class="rounded-md bg-surface-container border border-outline p-gutter-lg">
+          <label for="amount-input" class="block font-headline text-headline-md text-on-surface-variant mb-gutter-xs" data-design-text-token="headline-md">Amount</label>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span class="font-amount text-amount-lg text-income shrink-0" data-design-text-token="amount-lg">Rp</span>
+            <input id="amount-input" type="text" inputmode="numeric" autofocus placeholder="0" value="1.000.000" class="w-full border-0 bg-transparent p-0 font-amount text-amount-lg text-on-surface tabular-nums placeholder:text-on-surface-variant focus:ring-0">
+          </div>
+        </section>
+
+        <!-- Income Categories (Crisp Tactile Squares) -->
+        <section aria-label="Category selection" class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Category</span>
+          <div class="grid grid-cols-5 gap-gutter-sm" id="category-group">
+            <button type="button" data-component-id="chip-with-icon-selected" data-component-type="chip" data-component-variant="with-icon" aria-pressed="true" class="category-chip flex flex-col items-center gap-gutter-xs group">
+              <span class="chip-circle inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary text-on-primary border border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+              </span>
+              <span class="chip-label font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Salary</span>
+            </button>
+            <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="category-chip flex flex-col items-center gap-gutter-xs group">
+              <span class="chip-circle inline-flex items-center justify-center w-12 h-12 rounded-md bg-surface-container text-on-surface-variant border border-outline group-hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">laptop_mac</span>
+              </span>
+              <span class="chip-label font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Freelance</span>
+            </button>
+            <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="category-chip flex flex-col items-center gap-gutter-xs group">
+              <span class="chip-circle inline-flex items-center justify-center w-12 h-12 rounded-md bg-surface-container text-on-surface-variant border border-outline group-hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+              </span>
+              <span class="chip-label font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Business</span>
+            </button>
+            <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="category-chip flex flex-col items-center gap-gutter-xs group">
+              <span class="chip-circle inline-flex items-center justify-center w-12 h-12 rounded-md bg-surface-container text-on-surface-variant border border-outline group-hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+              </span>
+              <span class="chip-label font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Invest</span>
+            </button>
+            <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="category-chip flex flex-col items-center gap-gutter-xs group">
+              <span class="chip-circle inline-flex items-center justify-center w-12 h-12 rounded-md bg-surface-container text-on-surface-variant border border-outline group-hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+              </span>
+              <span class="chip-label font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Other</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Description & Date -->
+        <section aria-label="Details" class="flex flex-col gap-gutter-lg">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Note (Optional)</span>
+            <input type="text" placeholder="Add a note" aria-describedby="note-hint" class="w-full rounded-md bg-surface-container border border-outline px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            <span id="note-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Uses the selected category name if left blank</span>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Date</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">calendar_today</span>
+              <input type="date" value="2026-12-27" class="w-full rounded-md bg-surface-container border border-outline pl-10 pr-gutter-md py-gutter-md font-amount text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+        </section>
+
+        <!-- Save Button -->
+        <div class="pt-gutter-sm">
+          <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary border border-on-primary-container shadow-[2px_2px_0px_#1C1815] hover:bg-primary-hover active:scale-[0.99] transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Save Transaction</span>
+          </a>
+        </div>
+
+      </form>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.category-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('.category-chip').forEach(function (c) {
+          c.setAttribute('aria-pressed', 'false');
+          var circle = c.querySelector('.chip-circle');
+          var label = c.querySelector('.chip-label');
+          circle.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+          circle.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline');
+          label.classList.remove('text-on-surface');
+          label.classList.add('text-on-surface-variant');
+        });
+        chip.setAttribute('aria-pressed', 'true');
+        var activeCircle = chip.querySelector('.chip-circle');
+        var activeLabel = chip.querySelector('.chip-label');
+        activeCircle.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline');
+        activeCircle.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+        activeLabel.classList.remove('text-on-surface-variant');
+        activeLabel.classList.add('text-on-surface');
+      });
+    });
+  </script>
+
+
+</body></html>

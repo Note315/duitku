@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction History — Duitku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7A492E',
+        'on-primary': '#F3EFE4',
+        'primary-hover': '#5E3620',
+        'primary-container': '#DFD8C8',
+        'on-primary-container': '#1C1815',
+        'brand-container': '#29211C',
+        'on-brand-container': '#F3EFE4',
+        'surface': '#EAE4D7',
+        'on-surface': '#1C1815',
+        'surface-container': '#F3EFE4',
+        'on-surface-variant': '#5E564E',
+        'outline': '#C7BEB0',
+        'outline-variant': '#D6CEC0',
+        'income': '#1E563D',
+        'on-income': '#F3EFE4',
+        'income-container': '#DCE5DC',
+        'on-income-container': '#1E563D',
+        'expense': '#AD3E26',
+        'on-expense': '#F3EFE4',
+        'expense-container': '#EADAD3',
+        'on-expense-container': '#AB3D26',
+        'chart-pine': '#244F3C',
+        'chart-terracotta': '#B55233',
+        'chart-ochre': '#C2882B',
+        'chart-slate': '#395B73',
+        'chart-taupe': '#7D7368',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'amount': ['"IBM Plex Mono"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'amount-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'amount-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="max-w-[393px] mx-auto min-h-[884px] bg-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header & Month Selector -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Transactions</h1>
+      <div class="inline-flex items-center gap-gutter-xs rounded-sm bg-surface-container border border-outline px-gutter-sm py-gutter-xs">
+        <button type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+        </button>
+        <span class="font-label text-label-sm text-on-surface px-gutter-xs" data-design-text-token="label-sm">Dec 2026</span>
+        <button type="button" aria-label="Next month" class="inline-flex items-center justify-center w-7 h-7 rounded-sm text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search & Filters -->
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Search Input -->
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+        <input id="tx-search" type="search" placeholder="Search transactions..." aria-label="Search transactions" class="w-full rounded-md bg-primary-container border border-transparent pl-10 pr-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <!-- Type Filters -->
+      <div class="flex items-center gap-gutter-sm" role="group" aria-label="Filter by transaction type">
+        <button type="button" data-type-filter="all" aria-pressed="true" class="type-chip inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary border border-primary">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">All</span>
+        </button>
+        <button type="button" data-type-filter="income" aria-pressed="false" class="type-chip inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-surface-variant border border-transparent hover:bg-surface-container hover:text-on-surface">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Income</span>
+        </button>
+        <button type="button" data-type-filter="expense" aria-pressed="false" class="type-chip inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-surface-variant border border-transparent hover:bg-surface-container hover:text-on-surface">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Expense</span>
+        </button>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Filter by category">
+        <button type="button" data-cat-filter="all" aria-pressed="true" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary border border-primary">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">All Categories</span>
+        </button>
+        <button type="button" data-cat-filter="Food" aria-pressed="false" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-surface-variant border border-transparent hover:bg-surface-container hover:text-on-surface">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Food</span>
+        </button>
+        <button type="button" data-cat-filter="Transport" aria-pressed="false" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-surface-variant border border-transparent hover:bg-surface-container hover:text-on-surface">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Transport</span>
+        </button>
+        <button type="button" data-cat-filter="Bills" aria-pressed="false" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-surface-variant border border-transparent hover:bg-surface-container hover:text-on-surface">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bills</span>
+        </button>
+        <button type="button" data-cat-filter="Salary" aria-pressed="false" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-surface-variant border border-transparent hover:bg-surface-container hover:text-on-surface">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Salary</span>
+        </button>
+      </div>
+
+      <!-- Grouped Transactions (Ledger Rows Directly on Canvas) -->
+      <div id="tx-groups" class="flex flex-col gap-gutter-lg">
+
+        <!-- Group: Today -->
+        <section class="tx-group flex flex-col gap-gutter-sm" aria-label="Today">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Today · 27 Dec 2026</h2>
+          <ul class="border-y border-outline-variant divide-y divide-outline-variant">
+            <li class="tx-item flex items-center justify-between gap-gutter-md py-gutter-md" data-type="expense" data-cat="Food" data-title="Nasi Goreng" data-amount="- Rp 20.000">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-0.5 h-6 bg-expense shrink-0" aria-hidden="true"></span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">restaurant</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Nasi Goreng</p>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Food</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span class="font-amount text-amount-md text-expense tabular-nums" data-design-text-token="amount-md">- Rp 20.000</span>
+                <button type="button" aria-label="Delete Nasi Goreng" class="delete-btn inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant/70 hover:bg-expense-container hover:text-expense transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+                </button>
+              </div>
+            </li>
+
+            <li class="tx-item flex items-center justify-between gap-gutter-md py-gutter-md" data-type="expense" data-cat="Transport" data-title="Pertalite" data-amount="- Rp 30.000">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-0.5 h-6 bg-expense shrink-0" aria-hidden="true"></span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">local_gas_station</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Pertalite</p>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Transport</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span class="font-amount text-amount-md text-expense tabular-nums" data-design-text-token="amount-md">- Rp 30.000</span>
+                <button type="button" aria-label="Delete Pertalite" class="delete-btn inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant/70 hover:bg-expense-container hover:text-expense transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Group: 25 Dec -->
+        <section class="tx-group flex flex-col gap-gutter-sm" aria-label="25 December 2026">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">25 Dec 2026</h2>
+          <ul class="border-y border-outline-variant divide-y divide-outline-variant">
+            <li class="tx-item flex items-center justify-between gap-gutter-md py-gutter-md" data-type="income" data-cat="Salary" data-title="Monthly Salary" data-amount="+ Rp 5.000.000">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-0.5 h-6 bg-income shrink-0" aria-hidden="true"></span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">payments</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Monthly Salary</p>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Salary</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span class="font-amount text-amount-md text-income tabular-nums" data-design-text-token="amount-md">+ Rp 5.000.000</span>
+                <button type="button" aria-label="Delete Monthly Salary" class="delete-btn inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant/70 hover:bg-expense-container hover:text-expense transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Group: 24 Dec -->
+        <section class="tx-group flex flex-col gap-gutter-sm" aria-label="24 December 2026">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">24 Dec 2026</h2>
+          <ul class="border-y border-outline-variant divide-y divide-outline-variant">
+            <li class="tx-item flex items-center justify-between gap-gutter-md py-gutter-md" data-type="expense" data-cat="Bills" data-title="Internet Bill" data-amount="- Rp 150.000">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-0.5 h-6 bg-expense shrink-0" aria-hidden="true"></span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">receipt_long</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Internet Bill</p>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bills</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span class="font-amount text-amount-md text-expense tabular-nums" data-design-text-token="amount-md">- Rp 150.000</span>
+                <button type="button" aria-label="Delete Internet Bill" class="delete-btn inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant/70 hover:bg-expense-container hover:text-expense transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- Empty State (shown when filters/search match nothing) -->
+      <section id="empty-state" hidden class="rounded-md bg-surface-container border border-outline p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-sm bg-primary-container text-on-primary-container" aria-hidden="true">
+          <span class="material-symbols-outlined text-[24px]">receipt_long</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">No transactions found</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Try adjusting your search or filter selection, or add a new transaction.</p>
+        </div>
+        <a href="../add-expense/AddExpense.html" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary border border-outline font-label text-label-lg">
+          <span data-design-text-token="label-lg">Add Transaction</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Confirmation Dialog -->
+    <dialog id="delete-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="modal-alert-01-title" aria-describedby="modal-alert-01-body" class="w-full max-w-xs rounded-md bg-surface-container border border-outline p-gutter-xl text-on-surface backdrop:bg-on-surface/40">
+      <header class="mb-gutter-sm">
+        <h2 id="modal-alert-01-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Delete Transaction?</h2>
+      </header>
+      <div id="modal-alert-01-body" class="mb-gutter-xl">
+        <p id="delete-dialog-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">This will permanently remove this transaction from your history.</p>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-delete" type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-surface-container text-on-surface border border-outline hover:bg-primary-container">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="confirm-delete" type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-expense text-on-expense hover:opacity-90">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Delete</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Bottom Navigation Bar with Centered Add Action -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-20 bg-surface-container border-t border-outline px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+      <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../transaction-history/TransactionHistory.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+      </a>
+      <a href="../add-expense/AddExpense.html" aria-label="Add transaction" class="mx-auto inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary border border-on-primary-container shadow-[2px_2px_0px_#1C1815] hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">add</span>
+      </a>
+      <a href="../reports-analytics/ReportsAnalytics.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pie_chart</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Reports</span>
+      </a>
+      <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var activeType = 'all';
+      var activeCat = 'all';
+      var query = '';
+      var pendingRow = null;
+
+      function applyFilters() {
+        var visibleCount = 0;
+        document.querySelectorAll('.tx-group').forEach(function (group) {
+          var groupVisible = 0;
+          group.querySelectorAll('.tx-item').forEach(function (item) {
+            var matchType = activeType === 'all' || item.dataset.type === activeType;
+            var matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+            var text = (item.dataset.title + ' ' + item.dataset.cat).toLowerCase();
+            var matchQuery = !query || text.indexOf(query) !== -1;
+            var show = matchType && matchCat && matchQuery;
+            item.hidden = !show;
+            if (show) { groupVisible++; visibleCount++; }
+          });
+          group.hidden = groupVisible === 0;
+        });
+        document.getElementById('empty-state').hidden = visibleCount > 0;
+      }
+
+      document.getElementById('tx-search').addEventListener('input', function (e) {
+        query = e.target.value.trim().toLowerCase();
+        applyFilters();
+      });
+
+      document.querySelectorAll('.type-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeType = btn.dataset.typeFilter;
+          document.querySelectorAll('.type-chip').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('bg-primary-container', !active);
+            b.classList.toggle('text-on-surface-variant', !active);
+            b.classList.toggle('border-transparent', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.cat-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.dataset.catFilter;
+          document.querySelectorAll('.cat-chip').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('bg-primary-container', !active);
+            b.classList.toggle('text-on-surface-variant', !active);
+            b.classList.toggle('border-transparent', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      var dialog = document.getElementById('delete-dialog');
+      document.querySelectorAll('.delete-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pendingRow = btn.closest('.tx-item');
+          document.getElementById('delete-dialog-desc').textContent =
+            'This will permanently remove "' + pendingRow.dataset.title + ' (' + pendingRow.dataset.amount + ')" from your history.';
+          dialog.showModal();
+        });
+      });
+
+      document.getElementById('cancel-delete').addEventListener('click', function () {
+        pendingRow = null;
+        dialog.close();
+      });
+
+      document.getElementById('confirm-delete').addEventListener('click', function () {
+        if (pendingRow) {
+          pendingRow.remove();
+          pendingRow = null;
+          applyFilters();
+        }
+        dialog.close();
+      });
+    })();
+  </script>
+
+
+</body></html>
