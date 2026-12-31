@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Plus, RefreshCw } from 'lucide-react-native';
+import { RefreshCw } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -174,6 +174,7 @@ export default function ReportsScreen() {
             <MonthSelector value={month} onChange={setMonth} />
           </View>
 
+          <View style={styles.mainContent}>
           {loading ? (
             <View
               style={[
@@ -222,12 +223,9 @@ export default function ReportsScreen() {
                 <View
                   style={[
                     styles.overviewStrip,
-                    {
-                      backgroundColor: theme.surfaceContainer,
-                      borderColor: theme.outline,
-                    },
+                    { borderColor: theme.outlineVariant },
                   ]}>
-                  <View style={styles.overviewCol}>
+                  <View style={[styles.overviewCol, styles.overviewColFirst]}>
                     <ThemedText themeColor="onSurfaceVariant" style={styles.overviewLabel}>
                       Income
                     </ThemedText>
@@ -242,7 +240,7 @@ export default function ReportsScreen() {
                   <View
                     style={[styles.overviewDivider, { backgroundColor: theme.outlineVariant }]}
                   />
-                  <View style={styles.overviewCol}>
+                  <View style={[styles.overviewCol, styles.overviewColMiddle]}>
                     <ThemedText themeColor="onSurfaceVariant" style={styles.overviewLabel}>
                       Expenses
                     </ThemedText>
@@ -257,7 +255,7 @@ export default function ReportsScreen() {
                   <View
                     style={[styles.overviewDivider, { backgroundColor: theme.outlineVariant }]}
                   />
-                  <View style={styles.overviewCol}>
+                  <View style={[styles.overviewCol, styles.overviewColLast]}>
                     <ThemedText themeColor="onSurfaceVariant" style={styles.overviewLabel}>
                       Net
                     </ThemedText>
@@ -295,13 +293,16 @@ export default function ReportsScreen() {
                   </ThemedText>
                   <Pressable
                     accessibilityRole="button"
+                    hitSlop={4}
                     onPress={() => router.push('/add')}
                     style={({ pressed }) => [
                       styles.emptyButton,
-                      { backgroundColor: theme.primary },
+                      {
+                        backgroundColor: theme.primary,
+                        borderColor: theme.outline,
+                      },
                       pressed && styles.pressed,
                     ]}>
-                    <Plus size={16} color={ON_PRIMARY} strokeWidth={2.4} />
                     <ThemedText style={styles.emptyButtonText}>Add Transaction</ThemedText>
                   </Pressable>
                 </View>
@@ -542,6 +543,7 @@ export default function ReportsScreen() {
             </>
           ) : null}
           </View>
+          </View>
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -562,13 +564,16 @@ const styles = StyleSheet.create({
   scrollContent: {
     alignItems: 'center',
     paddingHorizontal: Spacing.pageMargin,
-    paddingTop: Spacing.three,
+    paddingTop: Spacing.gutterLg,
     flexGrow: 1,
   },
   content: {
     width: '100%',
     maxWidth: MaxContentWidth,
-    gap: Spacing.four,
+    gap: Spacing.gutterMd,
+  },
+  mainContent: {
+    gap: Spacing.gutterLg,
   },
   header: {
     flexDirection: 'row',
@@ -578,8 +583,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: 'instrument-serif',
-    fontSize: 26,
-    lineHeight: 32,
+    fontSize: 28,
+    lineHeight: 34,
     letterSpacing: -0.4,
     flexShrink: 1,
   },
@@ -587,7 +592,7 @@ const styles = StyleSheet.create({
     width: '100%',
     alignSelf: 'stretch',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     padding: Spacing.four,
     alignItems: 'center',
     gap: Spacing.two,
@@ -606,7 +611,7 @@ const styles = StyleSheet.create({
   retryButton: {
     minHeight: 44,
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
     paddingHorizontal: Spacing.three,
     flexDirection: 'row',
     alignItems: 'center',
@@ -618,12 +623,12 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   section: {
-    gap: Spacing.two,
+    gap: Spacing.gutterSm,
   },
   sectionTitle: {
     fontFamily: 'instrument-serif',
-    fontSize: 22,
-    lineHeight: 26,
+    fontSize: 24,
+    lineHeight: 28,
     letterSpacing: -0.4,
   },
   overviewStrip: {
@@ -631,17 +636,24 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'stretch',
-    borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    overflow: 'hidden',
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
     alignSelf: 'stretch',
   },
   overviewCol: {
     flex: 1,
     minWidth: 0,
-    paddingHorizontal: Spacing.one,
-    paddingVertical: Spacing.three,
-    gap: Spacing.one,
+    paddingVertical: Spacing.gutterMd,
+    gap: Spacing.gutterXs,
+  },
+  overviewColFirst: {
+    paddingRight: Spacing.gutterSm,
+  },
+  overviewColMiddle: {
+    paddingHorizontal: Spacing.gutterMd,
+  },
+  overviewColLast: {
+    paddingLeft: Spacing.gutterMd,
   },
   overviewLabel: {
     fontFamily: 'dm-sans',
@@ -662,11 +674,11 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: '100%',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.four,
+    borderRadius: BorderRadius.md,
+    padding: Spacing.gutterXl,
     alignItems: 'center',
     alignSelf: 'stretch',
-    gap: Spacing.three,
+    gap: Spacing.gutterMd,
   },
   emptyIcon: {
     width: 48,
@@ -678,8 +690,8 @@ const styles = StyleSheet.create({
   emptyTitle: {
     maxWidth: '100%',
     fontFamily: 'instrument-serif',
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: 15,
+    lineHeight: 20,
     textAlign: 'center',
   },
   emptyText: {
@@ -690,16 +702,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   emptyButton: {
-    minHeight: 44,
     maxWidth: '100%',
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     borderWidth: 1,
-    borderColor: '#1C1815',
-    paddingHorizontal: Spacing.four,
-    flexDirection: 'row',
+    paddingHorizontal: Spacing.gutterLg,
+    paddingVertical: Spacing.gutterSm,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.one,
   },
   emptyButtonText: {
     flexShrink: 1,
@@ -712,9 +721,9 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: '100%',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.three,
-    gap: Spacing.three,
+    borderRadius: BorderRadius.md,
+    padding: Spacing.gutterLg,
+    gap: Spacing.gutterLg,
     alignSelf: 'stretch',
   },
   panelHeader: {
@@ -727,8 +736,8 @@ const styles = StyleSheet.create({
   },
   panelTitle: {
     fontFamily: 'instrument-serif',
-    fontSize: 22,
-    lineHeight: 26,
+    fontSize: 24,
+    lineHeight: 28,
     letterSpacing: -0.4,
     flexShrink: 1,
   },
@@ -768,8 +777,8 @@ const styles = StyleSheet.create({
   },
   donutTotal: {
     fontFamily: 'ibm-plex-mono-600',
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 20,
     letterSpacing: -0.2,
     textAlign: 'center',
   },
@@ -825,7 +834,7 @@ const styles = StyleSheet.create({
   trendLegendItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.one,
+    gap: Spacing.gutterXs,
   },
   trendLegendDot: {
     width: 8,
@@ -838,11 +847,11 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   trendGrid: {
-    height: 124,
+    height: 128,
     flexDirection: 'row',
     alignItems: 'flex-end',
-    gap: Spacing.one,
-    paddingTop: Spacing.one,
+    gap: Spacing.gutterSm,
+    paddingTop: Spacing.gutterSm,
   },
   trendColumn: {
     flex: 1,
@@ -860,7 +869,7 @@ const styles = StyleSheet.create({
     gap: Spacing.one,
   },
   trendBar: {
-    width: 8,
+    width: 10,
     borderRadius: BorderRadius.sm,
   },
   trendMonth: {
@@ -869,7 +878,7 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   trendMonthSelected: {
-    fontFamily: 'dm-sans-600',
+    fontFamily: 'dm-sans-500',
   },
   emptyCategory: {
     borderTopWidth: 1,
@@ -881,19 +890,18 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   categoryRow: {
-    minHeight: 60,
-    paddingVertical: Spacing.two,
+    paddingVertical: Spacing.gutterMd,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: Spacing.three,
+    gap: Spacing.gutterMd,
   },
   categoryLeft: {
     flex: 1,
     minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.three,
+    gap: Spacing.gutterMd,
   },
   categoryBar: {
     width: 2,
