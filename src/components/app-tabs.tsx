@@ -61,7 +61,10 @@ function BottomTabBar({ children, style, ...props }: BottomTabBarProps) {
       pointerEvents="box-none"
       style={[
         styles.barWrapper,
-        { paddingBottom: Math.max(insets.bottom, Spacing.two) },
+        {
+          backgroundColor: colors.surfaceContainer,
+          paddingBottom: insets.bottom,
+        },
       ]}
       {...props}
     >
@@ -69,8 +72,8 @@ function BottomTabBar({ children, style, ...props }: BottomTabBarProps) {
         style={[
           styles.bar,
           {
-            backgroundColor: colors.surface,
-            borderColor: colors.outlineVariant,
+            backgroundColor: colors.surfaceContainer,
+            borderTopColor: colors.outline,
           },
           style,
         ]}>
@@ -110,21 +113,24 @@ function TabButton({
           styles.addSlot,
           pressed && styles.pressed,
         ]}>
-        <View
-          style={[
-            styles.addButton,
-            {
-              backgroundColor: isFocused ? colors.primaryHover : colors.primary,
-              borderColor: isFocused ? colors.primaryContainer : colors.outlineVariant,
-              shadowColor: colors.brandContainer,
-            },
-            isFocused && styles.addButtonFocused,
-          ]}>
-          <Icon
-            size={26}
-            color={colors.onPrimary}
-            strokeWidth={isFocused ? 2.8 : 2.4}
+        <View style={styles.addButtonWrap}>
+          <View
+            style={[styles.addButtonShadow, { backgroundColor: colors.onPrimaryContainer }]}
           />
+          <View
+            style={[
+              styles.addButton,
+              {
+                backgroundColor: isFocused ? colors.primaryHover : colors.primary,
+                borderColor: colors.onPrimaryContainer,
+              },
+            ]}>
+            <Icon
+              size={26}
+              color={colors.onPrimary}
+              strokeWidth={isFocused ? 2.6 : 2.2}
+            />
+          </View>
         </View>
       </Pressable>
     );
@@ -136,22 +142,20 @@ function TabButton({
       accessibilityLabel={label}
       accessibilityState={{ selected: isFocused }}
       {...props}
-      style={({ pressed }) => [styles.tab, pressed && styles.pressed]}>
-      <View
-        style={[
-          styles.iconPill,
-          isFocused && { backgroundColor: colors.primaryContainer },
-        ]}>
-        <Icon
-          size={21}
-          color={isFocused ? colors.primary : colors.onSurfaceVariant}
-          strokeWidth={isFocused ? 2.4 : 2}
-        />
-      </View>
+      style={({ pressed }) => [
+        styles.tab,
+        isFocused && { backgroundColor: colors.primaryContainer },
+        pressed && styles.pressed,
+      ]}>
+      <Icon
+        size={22}
+        color={isFocused ? colors.onPrimaryContainer : colors.onSurfaceVariant}
+        strokeWidth={isFocused ? 2.2 : 2}
+      />
       <ThemedText
         numberOfLines={1}
-        themeColor={isFocused ? 'primary' : 'onSurfaceVariant'}
-        style={[styles.label, isFocused && styles.labelFocused]}>
+        themeColor={isFocused ? 'onPrimaryContainer' : 'onSurfaceVariant'}
+        style={styles.label}>
         {label}
       </ThemedText>
     </Pressable>
@@ -168,70 +172,57 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     alignItems: 'center',
-    paddingHorizontal: Spacing.three,
   },
   bar: {
     width: '100%',
     maxWidth: MaxContentWidth,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-around',
-    borderWidth: 1,
-    borderRadius: BorderRadius.full,
-    paddingHorizontal: Spacing.two,
-    paddingVertical: Spacing.two,
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 8,
+    borderTopWidth: 1,
+    paddingHorizontal: Spacing.gutterSm,
+    paddingVertical: Spacing.gutterSm,
   },
   tab: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 2,
-    paddingVertical: Spacing.one,
-    minHeight: 48,
-  },
-  iconPill: {
-    width: 40,
-    height: 26,
-    borderRadius: BorderRadius.full,
-    alignItems: 'center',
-    justifyContent: 'center',
+    gap: Spacing.gutterXs,
+    paddingVertical: Spacing.gutterXs,
+    borderRadius: BorderRadius.sm,
+    minHeight: 50,
   },
   label: {
-    fontFamily: 'dm-sans',
-    fontSize: 10,
-    lineHeight: 13,
+    fontFamily: 'dm-sans-500',
+    fontSize: 12,
+    lineHeight: 16,
     letterSpacing: 0.2,
-  },
-  labelFocused: {
-    fontFamily: 'dm-sans-600',
   },
   addSlot: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 48,
+  },
+  addButtonWrap: {
+    width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  addButtonShadow: {
+    position: 'absolute',
+    top: 2,
+    left: 2,
+    width: 48,
+    height: 48,
+    borderRadius: BorderRadius.full,
   },
   addButton: {
-    width: 52,
-    height: 52,
+    width: 48,
+    height: 48,
     borderRadius: BorderRadius.full,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    marginTop: -22,
-    shadowOpacity: 0.22,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 10,
-  },
-  addButtonFocused: {
-    transform: [{ scale: 1.08 }],
-    shadowOpacity: 0.32,
+    borderWidth: 1,
   },
   pressed: {
     opacity: 0.75,
