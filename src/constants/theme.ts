@@ -60,7 +60,7 @@ export const Colors = {
     chartOchre: '#C2882B',
     chartSlate: '#395B73',
     chartTaupe: '#7D7368',
-    background: '#FAF9F6',
+    background: '#EAE4D7',
     surfaceDisabled: '#E2E0DC',
     divider: '#C7BEB0',
   },

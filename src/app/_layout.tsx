@@ -21,7 +21,7 @@ const DuitkuLightTheme = {
     tabBarBackgroundColor: '#EAE4D7',
     tabBarItemTintColor: '#1C1815',
     tabBarItemHoverColor: '#7A492E',
-    statusbarColor: '#FAF9F6',
+    statusbarColor: '#EAE4D7',
   },
 };
 
