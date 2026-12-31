@@ -6,7 +6,7 @@ import {
   type TabTriggerSlotProps,
 } from 'expo-router/ui';
 import { Home, History, PieChart, Plus, Settings } from 'lucide-react-native';
-import type { Href } from 'expo-router';
+import { usePathname, type Href } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View, useColorScheme } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -33,11 +33,13 @@ const TABS: TabItem[] = [
 ];
 
 export default function AppTabs() {
+  const pathname = usePathname();
+
   return (
     <Tabs>
       <TabSlot style={styles.slot} />
       <TabList asChild>
-        <BottomTabBar>
+        <BottomTabBar hidden={pathname === '/add'}>
           {TABS.map((tab) => (
             <TabTrigger key={tab.name} name={tab.name} href={tab.href} asChild>
               <TabButton icon={tab.icon} label={tab.label} isAdd={tab.isAdd} />
@@ -49,9 +51,9 @@ export default function AppTabs() {
   );
 }
 
-type BottomTabBarProps = ComponentProps<typeof View>;
+type BottomTabBarProps = ComponentProps<typeof View> & { hidden?: boolean };
 
-function BottomTabBar({ children, style, ...props }: BottomTabBarProps) {
+function BottomTabBar({ children, style, hidden, ...props }: BottomTabBarProps) {
   const scheme = useColorScheme();
   const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
   const insets = useSafeAreaInsets();
@@ -65,6 +67,7 @@ function BottomTabBar({ children, style, ...props }: BottomTabBarProps) {
           backgroundColor: colors.surfaceContainer,
           paddingBottom: insets.bottom,
         },
+        hidden && styles.hiddenBar,
       ]}
       {...props}
     >
@@ -172,6 +175,9 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     alignItems: 'center',
+  },
+  hiddenBar: {
+    display: 'none',
   },
   bar: {
     width: '100%',

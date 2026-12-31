@@ -12,7 +12,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { z } from 'zod';
 
 import { ThemedText } from '@/components/themed-text';
@@ -27,7 +27,6 @@ import { DateField, todayDateKey } from '@/features/transactions/components/date
 import { CategoryIcon } from '@/features/transactions/components/category-icon';
 import { getCategoriesByType } from '@/features/transactions/data/category-repository';
 import { insertTransaction } from '@/features/transactions/data/transaction-repository';
-import { useBottomContentPadding } from '@/hooks/use-bottom-content-padding';
 import { useTheme } from '@/hooks/use-theme';
 
 const ON_PRIMARY = '#F3EFE4';
@@ -85,7 +84,7 @@ export default function AddTransactionScreen() {
   const theme = useTheme();
   const db = useSQLiteContext();
   const router = useRouter();
-  const bottomPadding = useBottomContentPadding();
+  const insets = useSafeAreaInsets();
 
   const [categories, setCategories] = useState<CategoryRow[]>([]);
   const [categoriesLoading, setCategoriesLoading] = useState(true);
@@ -188,7 +187,10 @@ export default function AddTransactionScreen() {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
           <ScrollView
             style={styles.scroll}
-            contentContainerStyle={[styles.scrollContent, { paddingBottom: bottomPadding }]}
+            contentContainerStyle={[
+              styles.scrollContent,
+              { paddingBottom: insets.bottom + Spacing.gutterXl },
+            ]}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
             <View style={styles.content}>
@@ -196,6 +198,7 @@ export default function AddTransactionScreen() {
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Back to Home"
+                hitSlop={4}
                 onPress={() => router.push('/')}
                 style={({ pressed }) => [
                   styles.backButton,
@@ -210,6 +213,7 @@ export default function AddTransactionScreen() {
               <ThemedText style={styles.title}>Add Transaction</ThemedText>
             </View>
 
+            <View style={styles.formBody}>
             <View
               style={[
                 styles.segment,
@@ -299,7 +303,7 @@ export default function AddTransactionScreen() {
               </ThemedText>
             ) : null}
 
-            <View style={styles.section}>
+            <View style={[styles.section, styles.categorySection]}>
               <ThemedText style={styles.fieldLabel}>Category</ThemedText>
               {categoriesLoading ? (
                 <ThemedText themeColor="onSurfaceVariant" style={styles.helper}>
@@ -494,6 +498,7 @@ export default function AddTransactionScreen() {
               </ThemedText>
             </Pressable>
             </View>
+            </View>
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
@@ -518,51 +523,54 @@ const styles = StyleSheet.create({
   scrollContent: {
     alignItems: 'center',
     paddingHorizontal: Spacing.pageMargin,
-    paddingTop: Spacing.three,
+    paddingTop: Spacing.gutterLg,
     flexGrow: 1,
   },
   content: {
     width: '100%',
     maxWidth: MaxContentWidth,
-    gap: Spacing.four,
+    gap: Spacing.gutterMd,
+  },
+  formBody: {
+    width: '100%',
+    gap: Spacing.section,
   },
   header: {
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.three,
+    gap: Spacing.gutterMd,
   },
   backButton: {
-    width: 42,
-    height: 42,
+    width: 40,
+    height: 40,
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
     flexShrink: 1,
     fontFamily: 'instrument-serif',
-    fontSize: 26,
-    lineHeight: 32,
+    fontSize: 28,
+    lineHeight: 34,
     letterSpacing: -0.4,
   },
   segment: {
     flexDirection: 'row',
-    padding: Spacing.one,
+    padding: Spacing.gutterXs,
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
-    gap: Spacing.half,
+    borderRadius: BorderRadius.md,
+    gap: 0,
   },
   segmentButton: {
     flex: 1,
-    minHeight: 42,
     borderWidth: 1,
     borderColor: 'transparent',
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: Spacing.two,
+    paddingVertical: Spacing.gutterSm,
   },
   segmentText: {
     fontFamily: 'dm-sans-600',
@@ -572,9 +580,9 @@ const styles = StyleSheet.create({
   amountCard: {
     width: '100%',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.four,
-    gap: Spacing.one,
+    borderRadius: BorderRadius.md,
+    padding: Spacing.gutterLg,
+    gap: Spacing.gutterXs,
   },
   amountLabel: {
     fontFamily: 'instrument-serif',
@@ -586,7 +594,7 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.two,
+    gap: Spacing.gutterSm,
   },
   currencyPrefix: {
     fontFamily: 'ibm-plex-mono-600',
@@ -601,12 +609,15 @@ const styles = StyleSheet.create({
     fontSize: 28,
     lineHeight: 34,
     letterSpacing: -0.5,
-    paddingVertical: Spacing.one,
+    paddingVertical: 0,
     paddingHorizontal: 0,
   },
   section: {
     width: '100%',
-    gap: Spacing.two,
+    gap: Spacing.gutterXs,
+  },
+  categorySection: {
+    gap: Spacing.gutterSm,
   },
   fieldLabel: {
     fontFamily: 'dm-sans-500',
@@ -619,37 +630,37 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'flex-start',
-    rowGap: Spacing.three,
+    rowGap: Spacing.gutterSm,
   },
   categoryItem: {
-    width: '25%',
+    width: '20%',
     alignItems: 'center',
-    gap: Spacing.one,
+    gap: Spacing.gutterXs,
     paddingVertical: Spacing.half,
     paddingHorizontal: Spacing.half,
   },
   categoryCircle: {
-    width: 52,
-    height: 52,
+    width: 48,
+    height: 48,
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
   categoryLabel: {
     fontFamily: 'dm-sans-500',
-    fontSize: 11,
-    lineHeight: 14,
-    letterSpacing: 0,
+    fontSize: 12,
+    lineHeight: 16,
+    letterSpacing: 0.2,
     textAlign: 'center',
   },
   noteInput: {
     width: '100%',
-    minHeight: 56,
+    minHeight: 54,
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.three,
+    borderRadius: BorderRadius.md,
+    paddingHorizontal: Spacing.gutterMd,
+    paddingVertical: Spacing.gutterMd,
     fontFamily: 'dm-sans',
     fontSize: 14,
     lineHeight: 20,
@@ -674,14 +685,14 @@ const styles = StyleSheet.create({
   },
   errorCard: {
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     padding: Spacing.three,
     gap: Spacing.two,
     alignItems: 'flex-start',
   },
   retryButton: {
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.one,
     flexDirection: 'row',
@@ -696,7 +707,7 @@ const styles = StyleSheet.create({
   resultCard: {
     width: '100%',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     padding: Spacing.three,
     gap: Spacing.one,
   },
@@ -718,16 +729,18 @@ const styles = StyleSheet.create({
   saveButton: {
     width: '100%',
     minHeight: 54,
-    borderRadius: BorderRadius.xl,
+    marginTop: Spacing.gutterSm,
+    paddingHorizontal: Spacing.gutterXl,
+    borderRadius: BorderRadius.md,
     borderWidth: 1,
-    borderColor: '#1C1815',
+    borderColor: ON_PRIMARY_CONTAINER,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#1C1815',
-    shadowOffset: { width: 3, height: 3 },
+    shadowColor: ON_PRIMARY_CONTAINER,
+    shadowOffset: { width: 2, height: 2 },
     shadowOpacity: 1,
     shadowRadius: 0,
-    elevation: 3,
+    elevation: 2,
   },
   saveButtonText: {
     color: ON_PRIMARY,

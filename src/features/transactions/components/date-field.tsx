@@ -213,8 +213,8 @@ const styles = StyleSheet.create({
   field: {
     minHeight: 54,
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    paddingHorizontal: Spacing.three,
+    borderRadius: BorderRadius.md,
+    paddingHorizontal: Spacing.gutterMd,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     padding: Spacing.three,
     gap: Spacing.two,
   },
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
     height: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
   },
   closeButton: {
     width: 40,
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
     marginLeft: 'auto',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
   },
   monthTitle: {
     fontFamily: 'instrument-serif',
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
   dayCircle: {
     width: 38,
     height: 38,
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.md,
     borderWidth: 1,
     borderColor: 'transparent',
     alignItems: 'center',
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
   todayButton: {
     alignSelf: 'center',
     borderWidth: 1,
-    borderRadius: BorderRadius.full,
+    borderRadius: BorderRadius.sm,
     paddingHorizontal: Spacing.four,
     paddingVertical: Spacing.two,
     marginTop: Spacing.one,
