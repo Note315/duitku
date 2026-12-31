@@ -16,12 +16,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { z } from 'zod';
 
 import { ThemedText } from '@/components/themed-text';
-import {
-  BorderRadius,
-  MaxContentWidth,
-  Spacing,
-  formatCurrency,
-} from '@/constants/theme';
+import { BorderRadius, MaxContentWidth, Spacing } from '@/constants/theme';
 import type { CategoryRow, TransactionType } from '@/core/database/types';
 import { DateField, todayDateKey } from '@/features/transactions/components/date-field';
 import { CategoryIcon } from '@/features/transactions/components/category-icon';
@@ -162,9 +157,9 @@ export default function AddTransactionScreen() {
         transaction_date: values.transactionDate,
       });
 
-      const message = `${values.type === 'income' ? 'Income' : 'Expense'} of ${formatCurrency(amount)} saved for ${category.name} on ${values.transactionDate}.`;
       reset(createDefaultValues());
-      setFeedback({ kind: 'success', title: 'Transaction saved', message });
+      setFeedback(null);
+      router.navigate('/');
     } catch (error) {
       setFeedback({
         kind: 'error',
@@ -199,7 +194,7 @@ export default function AddTransactionScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Back to Home"
                 hitSlop={4}
-                onPress={() => router.push('/')}
+                onPress={() => router.navigate('/')}
                 style={({ pressed }) => [
                   styles.backButton,
                   {

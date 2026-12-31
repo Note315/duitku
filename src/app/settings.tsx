@@ -107,9 +107,10 @@ export default function SettingsScreen() {
         return;
       }
 
-      const header = ['Date', 'Type', 'Category', 'Description', 'Amount'];
+      const header = ['ID', 'Date', 'Type', 'Category', 'Description', 'Amount'];
       const lines = rows.map((row) =>
         [
+          String(row.id),
           row.transaction_date,
           row.type,
           row.category_name,
