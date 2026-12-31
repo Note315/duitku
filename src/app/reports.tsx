@@ -334,7 +334,7 @@ export default function ReportsScreen() {
                             stroke={theme.outlineVariant}
                             strokeWidth={DONUT_STROKE}
                           />
-                          <G rotation={-90} origin="60, 60">
+                          <G transform="rotate(-90 60 60)">
                             {slices.map((slice) => {
                               const offset = slices
                                 .slice(0, slices.indexOf(slice))
