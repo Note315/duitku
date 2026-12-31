@@ -1,14 +1,17 @@
 import Constants from 'expo-constants';
 import { File, Paths } from 'expo-file-system';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useSQLiteContext } from 'expo-sqlite';
 import {
+  ArrowLeft,
+  Banknote,
   Check,
+  ChevronRight,
   Download,
   Info,
-  Moon,
   RefreshCw,
+  Sun,
   Tag,
   Trash2,
   Wallet,
@@ -53,6 +56,7 @@ type Feedback = {
 export default function SettingsScreen() {
   const theme = useTheme();
   const db = useSQLiteContext();
+  const router = useRouter();
   const bottomPadding = useBottomContentPadding();
 
   const [transactionCount, setTransactionCount] = useState<number | null>(null);
@@ -191,43 +195,27 @@ export default function SettingsScreen() {
           showsVerticalScrollIndicator={false}>
           <View style={styles.content}>
           <View style={styles.header}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Back to Home"
+              hitSlop={4}
+              onPress={() => router.navigate('/')}
+              style={({ pressed }) => [
+                styles.backButton,
+                {
+                  backgroundColor: theme.surfaceContainer,
+                  borderColor: theme.outline,
+                },
+                pressed && styles.pressed,
+              ]}>
+              <ArrowLeft size={20} color={theme.onSurface} strokeWidth={2} />
+            </Pressable>
             <ThemedText style={styles.title}>Settings</ThemedText>
-            <ThemedText themeColor="onSurfaceVariant" style={styles.subtitle}>
-              Preferences, data, and about Duitku.
-            </ThemedText>
           </View>
 
-          {feedback ? (
-            <View
-              style={[
-                styles.feedbackCard,
-                {
-                  backgroundColor:
-                    feedback.kind === 'success' ? theme.incomeContainer : theme.expenseContainer,
-                  borderColor: feedback.kind === 'success' ? theme.income : theme.expense,
-                },
-              ]}>
-              <View style={styles.feedbackHeader}>
-                {feedback.kind === 'success' ? (
-                  <Check size={16} color={theme.income} strokeWidth={2.6} />
-                ) : (
-                  <X size={16} color={theme.expense} strokeWidth={2.6} />
-                )}
-                <ThemedText
-                  themeColor={feedback.kind === 'success' ? 'income' : 'expense'}
-                  style={styles.feedbackText}>
-                  {feedback.message}
-                </ThemedText>
-              </View>
-            </View>
-          ) : null}
-
+          <View style={styles.mainContent}>
           <View style={styles.section}>
-            <ThemedText
-              themeColor="onSurfaceVariant"
-              style={styles.sectionLabel}>
-              PREFERENCES
-            </ThemedText>
+            <ThemedText style={styles.sectionLabel}>Preferences</ThemedText>
             <View
               style={[
                 styles.card,
@@ -237,55 +225,34 @@ export default function SettingsScreen() {
                 },
               ]}>
               <View style={styles.row}>
-                <View style={[styles.iconBox, { backgroundColor: theme.primaryContainer }]}>
-                  <Moon size={18} color="#1C1815" strokeWidth={2} />
-                </View>
-                <View style={styles.rowBody}>
-                  <ThemedText style={styles.rowTitle}>Appearance</ThemedText>
-                  <ThemedText themeColor="onSurfaceVariant" style={styles.rowMeta}>
-                    Follows your device light or dark theme
-                  </ThemedText>
-                </View>
+                <Banknote size={20} color={theme.onSurfaceVariant} strokeWidth={2} />
+                <ThemedText style={styles.rowTitle}>Currency</ThemedText>
                 <ThemedText
                   themeColor="onSurfaceVariant"
                   style={styles.rowValue}
-                  numberOfLines={1}>
-                  System
+                  numberOfLines={2}>
+                  Indonesian Rupiah (IDR)
                 </ThemedText>
               </View>
 
               <View style={[styles.divider, { backgroundColor: theme.outlineVariant }]} />
 
               <View style={styles.row}>
-                <View style={[styles.iconBox, { backgroundColor: theme.primaryContainer }]}>
-                  <Tag size={18} color="#1C1815" strokeWidth={2} />
-                </View>
-                <View style={styles.rowBody}>
-                  <ThemedText style={styles.rowTitle}>Currency</ThemedText>
-                  <ThemedText themeColor="onSurfaceVariant" style={styles.rowMeta}>
-                    Amounts are formatted as Indonesian Rupiah
-                  </ThemedText>
-                </View>
+                <Sun size={20} color={theme.onSurfaceVariant} strokeWidth={2} />
+                <ThemedText style={styles.rowTitle}>Theme</ThemedText>
                 <ThemedText
                   themeColor="onSurfaceVariant"
                   style={styles.rowValue}
                   numberOfLines={1}>
-                  IDR
+                  Editorial Ledger
                 </ThemedText>
               </View>
 
               <View style={[styles.divider, { backgroundColor: theme.outlineVariant }]} />
 
               <View style={styles.row}>
-                <View style={[styles.iconBox, { backgroundColor: theme.primaryContainer }]}>
-                  <Wallet size={18} color="#1C1815" strokeWidth={2} />
-                </View>
-                <View style={styles.rowBody}>
-                  <ThemedText style={styles.rowTitle}>Opening balance</ThemedText>
-                  <ThemedText themeColor="onSurfaceVariant" style={styles.rowMeta}>
-                    Starting point for your current balance
-                  </ThemedText>
-                </View>
+                <Wallet size={20} color={theme.onSurfaceVariant} strokeWidth={2} />
+                <ThemedText style={styles.rowTitle}>Opening Balance</ThemedText>
                 <ThemedText
                   themeColor="onSurfaceVariant"
                   style={styles.rowValue}
@@ -297,11 +264,7 @@ export default function SettingsScreen() {
           </View>
 
           <View style={styles.section}>
-            <ThemedText
-              themeColor="onSurfaceVariant"
-              style={styles.sectionLabel}>
-              DATA MANAGEMENT
-            </ThemedText>
+            <ThemedText style={styles.sectionLabel}>Data Management</ThemedText>
             <View
               style={[
                 styles.card,
@@ -317,43 +280,29 @@ export default function SettingsScreen() {
                 onPress={handleExport}
                 style={({ pressed }) => [
                   styles.row,
-                  styles.rowPressable,
-                  pressed && styles.pressed,
+                  pressed && { backgroundColor: theme.primaryContainer },
                   exporting && styles.disabled,
                 ]}>
-                <View style={[styles.iconBox, { backgroundColor: theme.primaryContainer }]}>
-                  {exporting ? (
-                    <ActivityIndicator size="small" color="#1C1815" />
-                  ) : (
-                    <Download size={18} color="#1C1815" strokeWidth={2} />
-                  )}
-                </View>
-                <View style={styles.rowBody}>
-                  <ThemedText style={styles.rowTitle}>
-                    {exporting ? 'Preparing export…' : 'Export CSV'}
-                  </ThemedText>
-                  <ThemedText themeColor="onSurfaceVariant" style={styles.rowMeta}>
-                    Share all transactions as a spreadsheet file
-                  </ThemedText>
-                </View>
+                {exporting ? (
+                  <ActivityIndicator size="small" color={theme.onSurfaceVariant} />
+                ) : (
+                  <Download size={20} color={theme.onSurfaceVariant} strokeWidth={2} />
+                )}
+                <ThemedText style={styles.rowTitle}>
+                  {exporting ? 'Preparing export…' : 'Export Transactions to CSV'}
+                </ThemedText>
+                <ChevronRight size={20} color={theme.onSurfaceVariant} strokeWidth={2} />
               </Pressable>
 
               <View style={[styles.divider, { backgroundColor: theme.outlineVariant }]} />
 
               <View style={styles.row}>
-                <View style={[styles.iconBox, { backgroundColor: theme.primaryContainer }]}>
-                  {loadingCount ? (
-                    <ActivityIndicator size="small" color="#1C1815" />
-                  ) : (
-                    <Info size={18} color="#1C1815" strokeWidth={2} />
-                  )}
-                </View>
-                <View style={styles.rowBody}>
-                  <ThemedText style={styles.rowTitle}>Stored on this device</ThemedText>
-                  <ThemedText themeColor="onSurfaceVariant" style={styles.rowMeta}>
-                    Local SQLite journal, never uploaded
-                  </ThemedText>
-                </View>
+                {loadingCount ? (
+                  <ActivityIndicator size="small" color={theme.onSurfaceVariant} />
+                ) : (
+                  <Info size={20} color={theme.onSurfaceVariant} strokeWidth={2} />
+                )}
+                <ThemedText style={styles.rowTitle}>Stored on this device</ThemedText>
                 {countError ? (
                   <Pressable
                     accessibilityRole="button"
@@ -364,9 +313,9 @@ export default function SettingsScreen() {
                   </Pressable>
                 ) : (
                   <ThemedText
-                  themeColor="onSurfaceVariant"
-                  style={styles.rowValue}
-                  numberOfLines={1}>
+                    themeColor="onSurfaceVariant"
+                    style={styles.rowValue}
+                    numberOfLines={1}>
                     {storedLabel}
                   </ThemedText>
                 )}
@@ -383,48 +332,77 @@ export default function SettingsScreen() {
                 }}
                 style={({ pressed }) => [
                   styles.row,
-                  styles.rowPressable,
-                  pressed && styles.pressed,
+                  pressed && { backgroundColor: theme.expenseContainer },
                 ]}>
-                <View style={[styles.iconBox, { backgroundColor: theme.expenseContainer }]}>
-                  <Trash2 size={18} color={theme.expense} strokeWidth={2} />
-                </View>
-                <View style={styles.rowBody}>
-                  <ThemedText style={[styles.rowTitle, { color: theme.expense }]}>
-                    Clear All Data
-                  </ThemedText>
-                  <ThemedText themeColor="onSurfaceVariant" style={styles.rowMeta}>
-                    Permanently delete every transaction
-                  </ThemedText>
-                </View>
+                <Trash2 size={20} color={theme.expense} strokeWidth={2} />
+                <ThemedText style={[styles.rowTitle, { color: theme.expense }]}>
+                  Clear All Local Data
+                </ThemedText>
+                <ChevronRight size={20} color={theme.expense} strokeWidth={2} />
               </Pressable>
             </View>
+
+            {feedback ? (
+              <View
+                style={[
+                  styles.feedbackCard,
+                  {
+                    backgroundColor:
+                      feedback.kind === 'success' ? theme.incomeContainer : theme.expenseContainer,
+                    borderColor: feedback.kind === 'success' ? theme.income : theme.expense,
+                  },
+                ]}>
+                <View style={styles.feedbackHeader}>
+                  {feedback.kind === 'success' ? (
+                    <Check size={16} color={theme.income} strokeWidth={2.6} />
+                  ) : (
+                    <X size={16} color={theme.expense} strokeWidth={2.6} />
+                  )}
+                  <ThemedText
+                    themeColor={feedback.kind === 'success' ? 'income' : 'expense'}
+                    style={styles.feedbackText}>
+                    {feedback.message}
+                  </ThemedText>
+                </View>
+              </View>
+            ) : null}
           </View>
 
           <View style={styles.section}>
-            <ThemedText
-              themeColor="onSurfaceVariant"
-              style={styles.sectionLabel}>
-              ABOUT
-            </ThemedText>
+            <ThemedText style={styles.sectionLabel}>About</ThemedText>
             <View
               style={[
-                styles.aboutCard,
+                styles.card,
                 {
-                  backgroundColor: theme.primary,
+                  backgroundColor: theme.surfaceContainer,
                   borderColor: theme.outline,
                 },
               ]}>
-              <ThemedText style={styles.brandTitle}>Duitku Journal</ThemedText>
-              <ThemedText style={styles.brandBody}>
-                A calm, editorial finance journal for tracking income and expenses privately on
-                your device.
-              </ThemedText>
-              <View style={styles.aboutFooter}>
-                <ThemedText style={styles.aboutMeta}>Version {APP_VERSION}</ThemedText>
-                <ThemedText style={styles.aboutMeta}>Warm Editorial Finance</ThemedText>
+              <View style={styles.row}>
+                <Info size={20} color={theme.onSurfaceVariant} strokeWidth={2} />
+                <ThemedText style={styles.rowTitle}>About Duitku</ThemedText>
+                <ThemedText
+                  themeColor="onSurfaceVariant"
+                  style={styles.rowValueSoft}
+                  numberOfLines={1}>
+                  Personal finance ledger
+                </ThemedText>
+              </View>
+
+              <View style={[styles.divider, { backgroundColor: theme.outlineVariant }]} />
+
+              <View style={styles.row}>
+                <Tag size={20} color={theme.onSurfaceVariant} strokeWidth={2} />
+                <ThemedText style={styles.rowTitle}>Application Version</ThemedText>
+                <ThemedText
+                  themeColor="onSurfaceVariant"
+                  style={styles.rowValueMono}
+                  numberOfLines={1}>
+                  {APP_VERSION} (MVP)
+                </ThemedText>
               </View>
             </View>
+          </View>
           </View>
           </View>
         </ScrollView>
@@ -513,34 +491,44 @@ const styles = StyleSheet.create({
   scrollContent: {
     alignItems: 'center',
     paddingHorizontal: Spacing.pageMargin,
-    paddingTop: Spacing.three,
+    paddingTop: Spacing.gutterLg,
     flexGrow: 1,
   },
   content: {
     width: '100%',
     maxWidth: MaxContentWidth,
-    gap: Spacing.four,
+    gap: Spacing.gutterMd,
   },
   header: {
     width: '100%',
-    gap: Spacing.one,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.gutterMd,
+  },
+  backButton: {
+    width: 40,
+    height: 40,
+    borderWidth: 1,
+    borderRadius: BorderRadius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
   },
   title: {
+    flexShrink: 1,
     fontFamily: 'instrument-serif',
-    fontSize: 30,
-    lineHeight: 36,
+    fontSize: 28,
+    lineHeight: 34,
     letterSpacing: -0.4,
   },
-  subtitle: {
-    fontFamily: 'dm-sans',
-    fontSize: 13,
-    lineHeight: 19,
+  mainContent: {
+    gap: Spacing.section,
   },
   feedbackCard: {
     width: '100%',
     maxWidth: '100%',
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
+    borderRadius: BorderRadius.md,
     padding: Spacing.three,
     alignSelf: 'stretch',
   },
@@ -557,111 +545,66 @@ const styles = StyleSheet.create({
   },
   section: {
     width: '100%',
-    gap: Spacing.two,
+    gap: Spacing.gutterSm,
   },
   sectionLabel: {
-    fontFamily: 'dm-sans-600',
-    fontSize: 11,
-    lineHeight: 15,
-    letterSpacing: 1.4,
-  },
-  card: {
-    width: '100%',
-    maxWidth: '100%',
-    borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    overflow: 'hidden',
-    alignSelf: 'stretch',
-  },
-  row: {
-    width: '100%',
-    minHeight: 64,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.three,
-  },
-  rowPressable: {
-    width: '100%',
-    minHeight: 64,
-  },
-  iconBox: {
-    width: 40,
-    height: 40,
-    borderRadius: BorderRadius.lg,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-  },
-  rowBody: {
-    flex: 1,
-    minWidth: 0,
-    gap: 2,
-  },
-  rowTitle: {
-    fontFamily: 'dm-sans-600',
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  rowMeta: {
-    fontFamily: 'dm-sans',
-    fontSize: 12,
-    lineHeight: 16,
-  },
-  rowValue: {
-    flexShrink: 1,
-    maxWidth: '36%',
-    fontFamily: 'ibm-plex-mono',
-    fontSize: 11,
-    lineHeight: 15,
-    textAlign: 'right',
-  },
-  divider: {
-    height: 1,
-    marginHorizontal: Spacing.three,
-  },
-  aboutCard: {
-    width: '100%',
-    maxWidth: '100%',
-    borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.four,
-    gap: Spacing.two,
-    alignSelf: 'stretch',
-  },
-  brandTitle: {
-    color: ON_PRIMARY,
+    paddingHorizontal: Spacing.gutterXs,
     fontFamily: 'instrument-serif',
     fontSize: 24,
     lineHeight: 28,
     letterSpacing: -0.4,
   },
-  brandBody: {
-    color: ON_PRIMARY,
-    opacity: 0.86,
-    fontFamily: 'dm-sans',
-    fontSize: 13,
-    lineHeight: 19,
+  card: {
+    width: '100%',
+    maxWidth: '100%',
+    borderWidth: 1,
+    borderRadius: BorderRadius.md,
+    overflow: 'hidden',
+    alignSelf: 'stretch',
   },
-  aboutFooter: {
-    marginTop: Spacing.two,
-    paddingTop: Spacing.two,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(243, 239, 228, 0.25)',
+  row: {
+    width: '100%',
+    minHeight: 54,
+    paddingHorizontal: Spacing.gutterMd,
+    paddingVertical: Spacing.gutterMd,
     flexDirection: 'row',
-    flexWrap: 'wrap',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: Spacing.two,
-    rowGap: Spacing.one,
+    gap: Spacing.gutterMd,
   },
-  aboutMeta: {
-    color: ON_PRIMARY,
-    opacity: 0.75,
-    fontFamily: 'ibm-plex-mono',
-    fontSize: 11,
-    lineHeight: 15,
+  rowTitle: {
+    flex: 1,
+    minWidth: 0,
+    fontFamily: 'dm-sans',
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  rowValue: {
+    flexShrink: 1,
+    maxWidth: '48%',
+    fontFamily: 'dm-sans-500',
+    fontSize: 12,
+    lineHeight: 16,
+    textAlign: 'right',
+  },
+  rowValueSoft: {
+    flexShrink: 1,
+    maxWidth: '50%',
+    fontFamily: 'dm-sans',
+    fontSize: 12,
+    lineHeight: 16,
+    textAlign: 'right',
+  },
+  rowValueMono: {
+    flexShrink: 1,
+    maxWidth: '48%',
+    fontFamily: 'ibm-plex-mono-500',
+    fontSize: 12,
+    lineHeight: 16,
+    textAlign: 'right',
+  },
+  divider: {
+    height: 1,
+    marginHorizontal: Spacing.gutterMd,
   },
   modalRoot: {
     flex: 1,
@@ -678,42 +621,43 @@ const styles = StyleSheet.create({
   },
   modalCard: {
     width: '100%',
-    maxWidth: 340,
+    maxWidth: 320,
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.four,
-    gap: Spacing.two,
+    borderRadius: BorderRadius.md,
+    padding: Spacing.gutterXl,
   },
   modalTitle: {
     fontFamily: 'instrument-serif',
-    fontSize: 20,
+    fontSize: 18,
     lineHeight: 24,
+    letterSpacing: -0.15,
+    marginBottom: Spacing.gutterSm,
   },
   modalBody: {
     fontFamily: 'dm-sans',
     fontSize: 14,
     lineHeight: 20,
-    marginBottom: Spacing.three,
+    marginBottom: Spacing.gutterXl,
   },
   modalActions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'flex-end',
-    gap: Spacing.two,
-    rowGap: Spacing.two,
+    gap: Spacing.gutterSm,
+    rowGap: Spacing.gutterSm,
   },
   modalCancel: {
     minHeight: 44,
     borderWidth: 1,
-    borderRadius: BorderRadius.xl,
-    paddingHorizontal: Spacing.three,
+    borderRadius: BorderRadius.sm,
+    paddingHorizontal: Spacing.gutterLg,
     alignItems: 'center',
     justifyContent: 'center',
   },
   modalDelete: {
     minHeight: 44,
-    borderRadius: BorderRadius.xl,
-    paddingHorizontal: Spacing.three,
+    borderRadius: BorderRadius.sm,
+    paddingHorizontal: Spacing.gutterLg,
     alignItems: 'center',
     justifyContent: 'center',
   },
